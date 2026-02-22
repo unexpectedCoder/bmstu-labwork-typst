@@ -1,4 +1,4 @@
-#import "labreport.typ": labreport, noindent
+#import "labreport.typ": labreport, noindent, appendixes, appendix-heading
 #import "@preview/physica:0.9.8": *
 
 
@@ -32,7 +32,7 @@
 + ...
 + ...
 
-= #smallcaps[Теоретическая часть]
+= Теоретическая часть
 
 == Описание явления
 
@@ -74,18 +74,19 @@
 Пострадали и 7~других учёных, наблюдавших за экспериментом.
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (11fr, 1fr, 11fr),
   [
     #figure(
-      image("pics/pluto-experiment.jpg", width: 97%),
+      image("pics/pluto-experiment.jpg"),
       caption: [
         Эксперимент с оружейным плутонием или «почему мужчины живут меньше»
       ]
     ) <fig-pluto-experiment>
   ],
+  [],
   [
     #figure(
-      image("pics/demon-core.jpeg", width: 97%),
+      image("pics/demon-core.jpeg"),
       caption: [Плутониевый шар]
     ) <fig-demon-core>
   ]
@@ -149,22 +150,24 @@ $V$~---~потенциальная энергия системы.
 
 Пример нумерованной формулы, на которую можно сослаться:
 
-#math.equation([$
-    -hbar^2 / (2 m) pdv(, x, 2) Psi(x,t)
-    + V(x,t) Psi(x,t)
-    = E Psi(x,t).
-  $],
-  block: true,
-  numbering: "(1)"
+#math.equation(
+$
+-hbar^2 / (2 m) pdv(, x, 2) Psi(x,t)
++ V(x,t) Psi(x,t)
+= E Psi(x,t).
+$,
+block: true,
+numbering: "(1)"
 ) <eq-stat-Schrodinger>
 
 Ещё одно нумерованное уравнение:
 
-#math.equation([$
-    a x^2 + b x + c = 0.
-  $],
-  block: true,
-  numbering: "(1)"
+#math.equation(
+$
+a x^2 + b x + c = 0.
+$,
+block: true,
+numbering: "(1)"
 ) <eq-parabola>
 
 Как можно сослаться на формулы? Вот так: уравнение~@eq-stat-Schrodinger называется _стационарным уравнением Шрёдингера_, а уравнение~@eq-parabola~---~это просто квадратное уравнение относительно $x$ с коэффициентами $a$, $b$ и $c$.
@@ -217,7 +220,6 @@ exp(x), quad
 sin(x + pi/2) = -cos x, quad
 tan alpha, quad
 cot phi, quad
-sin^2 x + cos^2 x = 1, quad
 ln x;
 $
 
@@ -256,8 +258,9 @@ $
 
 // Скобки
 $
-"foo expr" = [1 + a / b (exp x - 1/2)^2 sqrt(1 -c_f^2)]^(-1)
-{abs(x/y - 1) dot [1 + b/a^2 (1-x)(a -b)]^(1\/3)}_(i=1)^N.
+"foo expr" =& [1 + a / b (exp x - 1/2)^2 sqrt(1 -c_f^2)]^(-1)
+times \ times
+&{abs(x/y - 1) [1 + b/a^2 (1-x)(a -b)]^(1\/3)}_(i=1)^N.
 $
 
 // Векторы
@@ -299,7 +302,12 @@ $
 #pagebreak()
 
 
-= #smallcaps[Практическая часть]
+= Практическая часть
+
+#lorem(55)
+
+В приложении~@appendix-code приведён код программы обработки измерений.
+В приложении~@appendix-additional-materials~---~дополнительные материалы, графики, распределения и т.~п.
 
 == Измерение
 
@@ -312,13 +320,14 @@ $
 
 #figure(
   table(
+    align: center,
     columns: (auto, 1fr, 1fr, 1fr),
     rows: 3,
     table.header(
       [№], [$x$, мм], [$m$, г], [$t$, с]
     ),
-    [1], [$1$], [$300$], [$11.0$],
-    [2], [$2$], [$600$], [$5.5$]
+    [1], [$1.5$], [$300$], [$11.0$],
+    [2], [$2.3$], [$600$], [$5.5$]
   ),
   caption: [Результаты измерений],
 ) <tab-measurements>
@@ -355,18 +364,17 @@ $
 Это означает, что истинное значение g лежит в пределах от 9,6 до 10,7 м/с^2 с доверительной вероятностью 95%. Чем больше P и меньше абсолютная ошибка, тем точнее проведены измерения и надёжнее результат.
 ```
 
-Расхождение с теоретическим значением $g_"т" = 9.8$~м/с составило~0,3~м/с (менее~4%).
+Расхождение с теоретическим значением $g_"т" = 9.8$~м/с составило~$0.3$~м/с (менее~4%).
 
 
-#pagebreak()
+// ===== ПРИЛОЖЕНИЯ =====
+// Всё, что ниже #show: appendixes, будет оформлено как приложения по ГОСТ.
+// Каждый заголовок 1-го уровня (=) — новое приложение (А, Б, В, ...).
+// Рисунки, таблицы и формулы нумеруются как А.1, А.2, Б.1 и т.д.
 
+#show: appendixes
 
-// Измените заголовок и уберите highlight
-= #{
-  upper(text(weight: "regular")[Приложение \ ])
-  highlight[Программа обработки данных]
-}
-
+= Программа обработки данных <appendix-code>
 
 ```
 В работах, в которых задействована собственная программа, в приложении принято приводить её исходный код с пояснениями, помогающими пониманию кода.
@@ -407,3 +415,26 @@ println!("{}", increment(value)); // → 4
 ```
 
 Или HTML, CSS, C\#~---~в общем, какой угодно язык.
+
+= Дополнительные материалы <appendix-additional-materials>
+
+Это второе приложение (приложение~@appendix-additional-materials). Здесь можно разместить дополнительные графики, таблицы и т.д.
+
+На рисунке~@fig-another-one-Schrodinger ещё раз портрет Шрёдингера.
+
+#figure(
+  image("pics/Schrodinger.webp", width: 50%),
+  caption: [Ещё раз тот же портрет]
+) <fig-another-one-Schrodinger>
+
+В таблице~@tab-additional-materials приведены дополнительные варианты чего-то.
+
+#figure(
+  table(
+    align: center,
+    columns: (1fr, 2fr, 3fr, 1fr),
+    table.header([1], [2], [3], [4]),
+    [...], [], [], [],
+  ),
+  caption: [Дополнительные варианты]
+) <tab-additional-materials>
